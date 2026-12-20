@@ -77,7 +77,7 @@ th{font-weight:600;color:var(--head)}
  <h2>Demo test</h2>
  <p>The simulated robot has to “put the black bowl in the bottom drawer of the cabinet and close it.” Click a result to watch it.</p>
  <div class="wrap"><table id="table"></table></div>
- <p class="small">Minutes are how long each attempt took to run, mostly the model thinking. The model is MIT Han Lab’s PEAR-Fast, which was trained with reinforcement learning on tasks that include this benchmark, LIBERO‑10 (task 3).</p>
+ <p class="small">Minutes are how long each attempt took to run, mostly the model thinking. The model is PEAR-Fast, an open 27B reasoning model from MIT Han Lab, trained with reinforcement learning in simulated robot tasks from LIBERO and RoboDojo, with no demonstrations. Its training included this benchmark, LIBERO‑10.</p>
 </section>
 <section id="rollouts">
  <h2 id="which"></h2>
@@ -97,7 +97,7 @@ th{font-weight:600;color:var(--head)}
  <details><summary>See all 32 frames it chose from</summary><div id="sheets"></div></details>
 </section>
 </main>
-<script src="data.js?v=5"></script>
+<script src="data.js?v=6"></script>
 <script>
 const D=window.DEMO,$=i=>document.getElementById(i),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const clock=s=>Math.floor(s/60)+':'+(s%60).toFixed(1).padStart(4,'0');
