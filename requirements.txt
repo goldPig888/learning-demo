@@ -1,0 +1,9 @@
+# Simulator and demo (Python 3.12). The model server has its own environment; see README.md.
+hf-libero==0.1.4
+mujoco==3.8.1
+numpy==2.2.6
+h5py==3.16.0
+imageio==2.38.0
+imageio-ffmpeg==0.6.0
+openai==3.74.1
+huggingface_hub
