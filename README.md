@@ -2,7 +2,9 @@
 
 Can a reasoning model control a robot better after choosing its own key frames from human demonstrations?
 
-This demo runs MIT Han Lab's open [PEAR](https://github.com/mit-han-lab/pear) model in the LIBERO simulator. It compares three conditions from the same starting scenes:
+This demo runs PEAR-Fast in the LIBERO simulator. PEAR-Fast is an open 27B reasoning model from MIT Han Lab ([PEAR](https://github.com/mit-han-lab/pear)), built on Qwen3.8-27B and trained with reinforcement learning in simulated robot tasks from LIBERO and RoboDojo, with no demonstrations.
+
+The demo compares three conditions from the same starting scenes:
 
 | Condition | What the model gets |
 |---|---|
@@ -25,7 +27,7 @@ python -m unittest discover -s tests -v
 
 ## Run it
 
-You need Linux, Python 3.12, and an NVIDIA GPU with 80 GB of memory (we used one H100).
+You need Linux, Python 3.12, and an NVIDIA GPU with 80 GB of memory (I used one H100).
 
 **1. Install the simulator and download the demonstrations (1.3 GB)**
 
@@ -77,7 +79,7 @@ Task 3, "put the black bowl in the bottom drawer of the cabinet and close it", f
 | Retries | Failed, 29 min | Failed, 39 min | **Solved, 61 min** |
 | Retries + key frames | Failed, 26 min | **Solved, 35 min** | – |
 
-The model's answers vary from run to run, so yours may come out differently. In this run, key frames were grouped by demonstration; the code now shows them in task order. PEAR was also trained on LIBERO tasks, including this benchmark, so these results don't measure performance on unseen tasks.
+The model's answers vary from run to run, so yours may come out differently. In this run, key frames were grouped by demonstration; the code now shows them in task order. Because PEAR was trained on LIBERO tasks, including this benchmark, these results don't measure performance on unseen tasks.
 
 ## Useful options
 
