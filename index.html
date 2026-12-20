@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Self-Picked Key Frames</title>
+<style>
+:root{--bg:#f9f7f2;--ink:#3a3a3a;--head:#262626;--mute:#6b7280;--line:#dedbd3;--green:#76a82a;--deep:#4c7414;--tint:#eef3e0}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",sans-serif}
+a{color:var(--deep)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.top{background:#0b0b0b}
+.top>div{max-width:920px;margin:auto;padding:22px 24px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
+h1{font-size:26px;line-height:1.2;letter-spacing:-.01em;margin:0;color:#fff}
+dialog{border:0;border-radius:12px;background:var(--bg);color:var(--ink);width:min(820px,calc(100vw - 32px));max-height:85vh;padding:24px 28px;overflow-y:auto}
+dialog::backdrop{background:rgba(0,0,0,.55)}
+.phead{display:flex;justify-content:space-between;align-items:center}
+.phead h2{margin:0}
+.phead button{border:1px solid var(--line);background:#fff;border-radius:7px;padding:6px 14px;font-size:14px}
+dialog h3{font-size:16px;color:var(--head);margin:22px 0 6px}
+dialog .full{white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px}
+.btn{display:inline-block;padding:9px 20px;border-radius:7px;text-decoration:none;font-weight:600;font-size:15px;border:1px solid #777;color:#fff;background:none}
+nav{display:flex;gap:8px}
+.btn.go{background-color:var(--green);border-color:var(--green);color:#0b0b0b}
+main{max-width:920px;margin:auto;padding:0 24px 80px}
+section:first-child{padding-top:44px}
+section{padding:64px 0 56px;border-bottom:1px solid var(--line)}
+section:last-child{border:0}
+h2{font-size:28px;font-weight:500;line-height:1.3;color:var(--head);margin:0 0 14px}
+section>p{max-width:800px;margin:0 0 20px}
+.small{font-size:14px;color:var(--mute)}
+#player{width:100%;max-width:92vh;margin:auto;aspect-ratio:2;display:block;border-radius:10px;background:#000}
+.cams{max-width:92vh;display:grid;grid-template-columns:1fr 1fr;text-align:center;font-size:14px;color:var(--mute);margin:8px auto 18px}
+.bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.bar button{border:1px solid var(--line);background:#fff;border-radius:7px;padding:6px 14px;font-size:14px}
+.bar output{margin-left:auto;font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums}
+#moves{height:380px;overflow-y:auto;border-top:1px solid var(--line);border-bottom:1px solid var(--line);position:relative}
+.move{display:grid;grid-template-columns:64px 1fr;gap:12px;padding:14px 12px;border-bottom:1px solid var(--line)}
+.move:last-child{border:0}
+.move.on{background:var(--tint)}
+.time{border:0;background:none;padding:0;text-align:left;color:var(--deep);font-weight:600;font-variant-numeric:tabular-nums;align-self:start}
+.say{white-space:pre-wrap;overflow-wrap:anywhere;margin:0}
+.act{font-size:14px;color:var(--mute);margin:6px 0 0}
+details{margin-top:6px}
+summary{cursor:pointer;font-size:14px;color:var(--deep)}
+details .full{white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;margin-top:8px}
+.scroll{max-height:440px;overflow-y:auto;padding-right:12px}
+.frames{display:grid;grid-template-columns:repeat(2,1fr);gap:36px 28px;margin:28px 0}
+.frames img{width:50%;display:block;aspect-ratio:1}
+.pair{display:flex;border-radius:8px;overflow:hidden;margin-bottom:10px}
+.frames b{color:var(--head)}
+.frames p{margin:4px 0 0;font-size:15px}
+.sheet{width:100%;margin-top:14px;border-radius:6px}
+.wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;max-width:800px;margin:20px 0}
+th,td{text-align:left;padding:8px 20px 8px 0;white-space:nowrap;border-bottom:1px solid var(--line)}
+th{font-weight:600;color:var(--head)}
+.cell{border:1px solid var(--line);background:#fff;border-radius:7px;padding:5px 12px;font-size:15px}
+.cell:hover{border-color:var(--green)}
+.cell.yes{color:var(--deep);font-weight:600}
+.cell[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#0b0b0b}
+@media(max-width:720px){.frames{grid-template-columns:1fr}.move{grid-template-columns:52px 1fr;padding:12px 4px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="top"><div>
+ <h1>Self-Picked Key Frames</h1>
+ <nav><a class="btn go" href="https://github.com/goldPig888/learning-demo">Code</a><button class="btn" id="openprompt">Prompt</button></nav>
+</div></header>
+<dialog id="prompt" aria-labelledby="ptitle"><div class="phead"><h2 id="ptitle">Prompt</h2><button id="closeprompt">Close</button></div><p class="small" id="pwhich"></p><div id="ptext"></div></dialog>
+<main>
+<section id="test">
+ <h2>Demo test</h2>
+ <p>The simulated robot has to “put the black bowl in the bottom drawer of the cabinet and close it.” Click a result to watch it.</p>
+ <div class="wrap"><table id="table"></table></div>
+ <p class="small">Minutes are how long each attempt took to run, mostly the model thinking. The model is MIT Han Lab’s PEAR-Fast, which was trained with reinforcement learning on tasks that include this benchmark, LIBERO‑10 (task 3).</p>
+</section>
+<section id="rollouts">
+ <h2 id="which"></h2>
+ <p>The text under the video is the model’s own reasoning before each move.</p>
+ <video id="player" controls muted playsinline></video>
+ <div class="cams"><span>Fixed camera</span><span>Wrist camera</span></div>
+ <div class="bar"><button id="prev">Previous move</button><button id="next">Next move</button><output id="now"></output></div>
+ <div id="moves" tabindex="0" aria-label="Reasoning for each move"></div>
+ <p class="small" style="margin-top:12px">Videos play at half speed. Times are positions in the video, which leaves out the time the model spent thinking.</p>
+ <div id="notes"></div>
+</section>
+<section id="keyframes">
+ <h2>The key frames it picked</h2>
+ <p id="kfintro"></p>
+ <div class="frames" id="frames"></div>
+ <details><summary>Read how it chose them</summary><div class="full scroll" id="why"></div></details>
+ <details><summary>See all 32 frames it chose from</summary><div id="sheets"></div></details>
+</section>
+</main>
+<script src="data.js?v=5"></script>
+<script>
+const D=window.DEMO,$=i=>document.getElementById(i),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const clock=s=>Math.floor(s/60)+':'+(s%60).toFixed(1).padStart(4,'0');
+const think=s=>s<60?Math.round(s)+' s':Math.floor(s/60)+' min '+Math.round(s%60)+' s';
+const V=$('player');let A,rows=[],cur=-1;
+// the end of the reasoning, word for word: whole paragraphs, where the model settles on its move
+const closing=t=>{t=t.trim();let i=t.length;do{i=t.lastIndexOf('\n\n',i-1)}while(i>0&&t.length-i<140);return i>0?t.slice(i).trim():t};
+const act=a=>{if(!a)return'No valid move';const u={x:'cm',y:'cm',z:'cm',roll:'rad',pitch:'rad',yaw:'rad'};
+ const m=Object.entries(a.arm).filter(([,v])=>v).map(([k,v])=>`${k} ${v>0?'+':'−'}${Math.abs(v)} ${u[k]}`);
+ const g=a.gripper.width;if(g)m.push(g>0?'open gripper':'close gripper');return m.length?m.join(', '):'Hold still'};
+const END={reached:'reached the target',stopped:'stopped short',budget:'ran out of steps',done:'task solved'};
+function mark(i,scroll){if(i===cur)return;if(rows[cur])rows[cur].classList.remove('on');cur=i;const r=rows[i];if(!r)return;r.classList.add('on');
+ $('now').textContent=`Move ${i+1} of ${rows.length}`;if(scroll)$('moves').scrollTop=r.offsetTop}
+function at(t){const n=A.turns.findIndex(u=>t<u.end_s-.001);return n<0?A.turns.length-1:n}
+function go(i){i=Math.max(0,Math.min(A.turns.length-1,i));V.pause();V.currentTime=A.turns[i].start_s+.001;mark(i,true)}
+function show(a){A=a;cur=-1;V.src=a.video;V.defaultPlaybackRate=V.playbackRate=.5;document.querySelectorAll('.cell').forEach(b=>b.setAttribute('aria-pressed',b.a===a));
+ $('which').textContent=`${a.label}, attempt ${a.attempt}: ${a.success?'solved':'failed'}`;
+ const box=$('moves');box.replaceChildren();box.scrollTop=0;
+ rows=a.turns.map((u,i)=>{const r=el('div','move'),b=el('button','time',clock(u.start_s)),d=el('div');b.onclick=()=>go(i);b.setAttribute('aria-label','Go to '+clock(u.start_s));
+  const end=closing(u.reasoning);d.append(el('p','say',end),el('p','act',`${act(u.action)} (${END[u.outcome]||u.outcome}). Thought for ${think(u.thinking_s)}.`));
+  if(u.reasoning.trim()!==end){const f=el('details');f.append(el('summary','','Full reasoning'),el('div','full',u.reasoning.trim()));d.append(f)}
+  r.append(b,d);box.append(r);return r});
+ const n=$('notes');n.replaceChildren();if(a.notes_for_next_attempt){const f=el('details');f.open=true;f.append(el('summary','','What it told itself to do differently next time'),el('div','full',a.notes_for_next_attempt.replace(/^```\n|\n```$/g,'')));n.append(f)}
+ mark(0)}
+V.ontimeupdate=()=>{if(V.currentTime>0)mark(at(V.currentTime),true)};
+$('prev').onclick=()=>go(cur-1);$('next').onclick=()=>go(cur+1);
+const T=$('table'),hr=el('tr');['Condition','Attempt 1','Attempt 2','Attempt 3'].forEach(x=>hr.append(el('th','',x)));T.append(hr);
+[['zero_shot','One attempt'],['retries','Retries'],['keyframes_retries','Retries + key frames']].forEach(([c,l])=>{const r=el('tr');r.append(el('td','',l));
+ [1,2,3].forEach(n=>{const x=D.attempts.find(q=>q.condition===c&&q.attempt===n),d=el('td','',x?null:'–');if(x){const b=el('button','cell'+(x.success?' yes':''),`${x.success?'Solved':'Failed'}, ${x.minutes} min`);b.a=x;b.onclick=()=>{show(x);$('rollouts').scrollIntoView();V.play().catch(()=>{})};d.append(b)}r.append(d)});T.append(r)});
+show(D.attempts.find(a=>a.condition==='keyframes_retries'&&a.success));
+const K=D.keyframes;$('kfintro').textContent=`Before its attempts with key frames, the model saw 32 evenly spaced frames from two human demonstrations. It thought for ${think(K.selection_seconds)} and kept ${K.frames.length}, with a note on each. They are shown here in the order it saw them.`;
+K.frames.forEach(f=>{const c=el('div'),p=el('div','pair');for(const v of ['agentview','wrist']){const i=el('img');i.src=f.images[v];i.alt=(v==='wrist'?'Wrist':'Fixed')+' camera: '+f.note.split('.')[0];i.loading='lazy';p.append(i)}
+ c.append(p,el('b','',`Demonstration ${f.demo}, ${f.time_s.toFixed(1)} s`),el('p','',f.note));$('frames').append(c)});
+$('why').textContent=K.selection_reasoning.trim();
+K.candidate_sheets.forEach((s,i)=>{const m=el('img','sheet');m.src=s;m.loading='lazy';m.alt='Candidate frames from demonstration '+(i+1);$('sheets').append(m)});
+$('openprompt').onclick=()=>{$('pwhich').textContent=`What the model was given at the start of the selected rollout: ${A.label}, attempt ${A.attempt}. [image] marks a camera picture.`;
+ $('ptext').replaceChildren(...A.prompt.flatMap(m=>[el('h3','',m.role==='system'?'System prompt':'First message'),el('div','full',m.text.trim())]));$('prompt').showModal();$('prompt').scrollTop=0};
+$('closeprompt').onclick=()=>$('prompt').close();$('prompt').onclick=e=>{if(e.target===$('prompt'))$('prompt').close()};
+</script>
+</body>
+</html>
